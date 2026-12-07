@@ -250,7 +250,7 @@ export default function App() {
                         </p>
                         <p className="mt-1.5 text-[11.5px] font-medium text-[#2f6b45]">{t.account.change}</p>
                       </div>
-                      <div className="text-end">
+                      <div className="hidden text-end sm:block">
                         <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">
                           {t.account.label}
                         </p>
