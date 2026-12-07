@@ -1,421 +1,161 @@
 {
+  "meta": {
+    "title": "Lumen Bank — Banking that shows where your money goes",
+    "description": "Lumen Bank is a current account with instant spending breakdowns, round-ups into savings and no monthly fee on the everyday plan."
+  },
   "nav": {
-    "features": "Features",
-    "how": "How it works",
-    "pricing": "Pricing",
-    "faq": "FAQ",
-    "menu": "Menu",
+    "skip": "Skip to content",
+    "menu": "Open menu",
     "close": "Close",
     "language": "Language",
-    "skip": "Skip to content",
-    "cta": "Open your account"
+    "features": "Features",
+    "how": "How it works",
+    "cards": "Cards",
+    "pricing": "Plans",
+    "faq": "FAQ",
+    "cta": "Open an account"
+  },
+  "hero": {
+    "eyebrow": "Current account · Egypt and EU",
+    "title": "Every pound, accounted for.",
+    "subtitle": "Lumen is a current account that sorts your spending the moment it happens, moves spare change into savings and never charges you for using your own money.",
+    "cta": "Open an account in 6 minutes",
+    "secondary": "See a statement",
+    "proof": "No monthly fee on Everyday · Regulated by the CBE · Your money is protected up to EGP 500,000"
+  },
+  "account": {
+    "label": "Everyday account",
+    "holder": "Karim Mohamady",
+    "balanceLabel": "Available balance",
+    "balance": "48,920.75",
+    "currency": "EGP",
+    "change": "+2,140 this month",
+    "spendLabel": "Spent in November",
+    "spend": "12,860",
+    "categories": [
+      { "name": "Groceries", "amount": "3,940", "pct": 78 },
+      { "name": "Transport", "amount": "2,110", "pct": 42 },
+      { "name": "Eating out", "amount": "1,860", "pct": 37 },
+      { "name": "Bills", "amount": "4,950", "pct": 96 }
+    ],
+    "txLabel": "Today",
+    "transactions": [
+      { "name": "Metro Market", "meta": "Groceries · 09:12", "amount": "-486.00" },
+      { "name": "Salary · Northwind", "meta": "Income · 08:00", "amount": "+18,400.00" },
+      { "name": "Careem", "meta": "Transport · yesterday", "amount": "-64.50" }
+    ],
+    "caption": "Sample account. Balances, merchants and names are illustrative."
+  },
+  "stats": {
+    "label": "What customers do with Lumen",
+    "items": [
+      { "value": "1.8M", "label": "transactions sorted each day" },
+      { "value": "62%", "label": "say they save more after a year" },
+      { "value": "4.9", "label": "app store rating, 41k reviews" },
+      { "value": "0", "label": "fees for spending abroad" }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "The statement you would have made yourself",
+    "subtitle": "Most banking apps tell you what you spent. Lumen tells you what it was for, while there is still time to change it.",
+    "items": [
+      { "title": "Sorted the moment you tap", "text": "Every card payment is categorised in under a second, with the merchant name cleaned up and the receipt attached if you forward it." },
+      { "title": "Round-ups that you do not notice", "text": "Spare change from each purchase moves into a savings pot. You can pause it, or raise the multiplier, from one screen." },
+      { "title": "Budgets that flex", "text": "Set a monthly limit per category and Lumen moves money aside on the days you overspend, instead of scolding you on the 30th." }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From download to first payment",
+    "subtitle": "No branch visit and no paperwork to print.",
+    "photoAlt": "Someone paying with a phone at a cafe counter",
+    "items": [
+      { "title": "Sign up with your ID", "text": "Scan your national ID or passport, take a selfie, and the account is verified in minutes. Your card ships the same day." },
+      { "title": "Move your salary over", "text": "Send your employer the account details Lumen gives you. Transfers in from other banks arrive within the hour." },
+      { "title": "Spend as usual", "text": "Use the card, Apple Pay or a transfer. Everything appears in the app with a category before the receipt is in your hand." }
+    ]
+  },
+  "cards": {
+    "eyebrow": "Cards",
+    "title": "One card for daily life, one for the internet",
+    "subtitle": "Both are free with the Everyday account. Freeze either one from the app in a single tap.",
+    "items": [
+      { "title": "Lumen Everyday", "text": "Metal-free, contactless, works with Apple Pay and Google Pay. No fee for spending in another currency.", "tag": "Included" },
+      { "title": "Lumen Virtual", "text": "A separate number for online shops. Set a monthly limit, or burn the number after one purchase.", "tag": "Included" }
+    ]
+  },
+  "social": {
+    "eyebrow": "Customers",
+    "title": "The first month I actually knew where it went",
+    "quote": "I used to download my statement as a PDF and give up halfway. Now the app tells me the bills are 40 percent of my spending before the month is over, and I can do something about it.",
+    "name": "Nourhan Fathy",
+    "role": "Architect, Cairo",
+    "avatar": "quote.jpg",
+    "avatarAlt": "Portrait of a Lumen customer"
+  },
+  "pricing": {
+    "eyebrow": "Plans",
+    "title": "Everyday is free. The rest is optional.",
+    "subtitle": "No overdraft fees, no minimum balance, no charge for closing the account.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "2 months free",
+    "popular": "Most accounts start here",
+    "tiers": [
+      { "name": "Everyday", "desc": "A current account and two cards.", "priceM": "Free", "priceY": "Free", "period": "no monthly fee", "features": ["Current account and IBAN", "Everyday and virtual card", "Spending categories", "Round-ups into savings", "Fee-free foreign spend"], "cta": "Open an account" },
+      { "name": "Plus", "desc": "For people who want the savings side to work harder.", "priceM": "EGP 79", "priceY": "EGP 65", "period": "per month", "features": ["Everything in Everyday", "4.5% on savings pots", "Two travel insurance trips a year", "Higher transfer limits", "Priority support in the app"], "cta": "Start 30-day trial" },
+      { "name": "Business", "desc": "For freelancers and small companies.", "priceM": "EGP 249", "priceY": "EGP 199", "period": "per month", "features": ["Everything in Plus", "Invoicing and payment links", "Multi-user access", "Accounting export", "Named account manager"], "cta": "Talk to us" }
+    ],
+    "note": "Prices in EGP. Savings rates are variable and set by the bank."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions people ask before switching",
+    "items": [
+      { "q": "Is my money protected?", "a": "Yes. Deposits are covered up to EGP 500,000 per customer under the Egyptian deposit guarantee scheme, and Lumen is licensed by the Central Bank of Egypt." },
+      { "q": "How long does opening an account take?", "a": "About six minutes if your ID scan is clear. Verification is usually instant; if a document needs a second look it takes up to one working day." },
+      { "q": "Can I keep my old bank?", "a": "You can, and many people do for a month. Lumen gives you a switch kit that moves standing orders and salary, then you close the old account when you are ready." },
+      { "q": "What does it cost to spend abroad?", "a": "Nothing from Lumen. You get the network rate on the day, and the app shows the rate you were charged on every transaction." },
+      { "q": "Does the app work in Arabic?", "a": "Yes, fully right-to-left, with Arabic merchant names where the merchant provides them." }
+    ]
+  },
+  "final": {
+    "title": "Open an account before your next coffee",
+    "text": "Six minutes, your ID and a selfie. The card arrives the same day in Cairo and within three days elsewhere.",
+    "note": "No monthly fee · No minimum balance · Close any time",
+    "photoAlt": "Two people reviewing a bank app together"
   },
   "form": {
-    "name": "Full name",
-    "namePlaceholder": "Your name",
+    "name": "Your name",
     "email": "Email address",
-    "emailPlaceholder": "you@example.com",
-    "successTitle": "You are on the list",
-    "success": "Check your inbox for the next steps.",
-    "errorRequired": "This field is required",
-    "errorEmail": "Enter a valid email address",
-    "privacy": "We only use your details to set up your account.",
-    "submit": "Open your account"
+    "namePlaceholder": "Nourhan Fathy",
+    "emailPlaceholder": "nourhan@example.com",
+    "submit": "Start my application",
+    "success": "Check your inbox. Your application link is on its way.",
+    "privacyNote": "We use your email only to send the application link.",
+    "errorName": "Please enter your name.",
+    "errorEmail": "Please enter a valid email address."
   },
   "footer": {
+    "tagline": "A current account that keeps the receipts straight.",
+    "product": "Account",
+    "company": "Company",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
-    "privacyText": "Demo privacy notice. This page is a demonstration. It does not collect or store personal data on a server. Details entered in the form stay in your browser.",
-    "termsText": "Demo terms. This page is a demonstration with sample content and placeholder prices. Nothing here is a binding offer.",
-    "tagline": "Banking that shows you where your money goes.",
-    "rights": "© 2026 Lumen Bank. All rights reserved."
+    "cookies": "Cookie policy",
+    "privacyText": "Demo privacy notice. This page is a demonstration. Nothing you type is sent anywhere; the form validates locally and stores nothing on a server.",
+    "termsText": "Demo terms. This page is a demonstration with sample content and placeholder prices. Nothing here is a binding offer and no account is opened.",
+    "cookiesText": "This page stores your language choice and cookie answer on your own device. No tracking cookies are used.",
+    "rights": "© 2026 Lumen Bank. All rights reserved. Demo landing page, sample content only."
   },
   "cookie": {
-    "label": "Cookie notice",
-    "text": "We use cookies to remember your language choice and keep this demo working.",
+    "text": "We store one small preference to remember your language and this choice.",
     "accept": "Accept",
     "decline": "Decline"
   },
   "misc": {
-    "close": "Close",
-    "backToTop": "Back to top",
-    "taglineLabel": "Our promise"
-  },
-  "meta": {
-    "title": "Lumen Bank | Banking that shows where your money goes",
-    "description": "Lumen is a bank account with clear spending insights, instant transfers and cards you control from your phone."
-  },
-  "brand": {
-    "name": "Lumen Bank",
-    "initial": "L"
-  },
-  "hero": {
-    "badge": "New: instant transfers",
-    "title": "Banking that shows you where your money goes",
-    "subtitle": "Lumen is a bank account with clear spending insights, instant transfers and cards you control from your phone.",
-    "cta": "Open your account",
-    "secondary": "Try the banking demo",
-    "proof": "Sample account used by customers like Dana Ibrahim, Karim Hassan and Lina Farouk"
-  },
-  "logos": {
-    "label": "Built for everyday banking at",
-    "items": [
-      "Northgate Legal",
-      "Fieldkit",
-      "Atlas Media",
-      "Harbor School",
-      "Brightpath Studio"
-    ],
-    "note": "Sample company names for demonstration."
-  },
-  "problem": {
-    "eyebrow": "The problem",
-    "title": "Money leaves the account faster than the statement arrives.",
-    "text": "The statement comes at the end of the month, the categories are vague, and by the time you see the total, the month is already over.",
-    "points": [
-      "Spending hides across cards and apps",
-      "Statements arrive after the money is gone",
-      "Saving feels like guessing"
-    ]
-  },
-  "benefits": {
-    "eyebrow": "Why Lumen",
-    "title": "A bank account that explains itself",
-    "items": [
-      {
-        "title": "See spending by category",
-        "text": "Every payment is sorted into groceries, transport, eating out and more, the moment it happens."
-      },
-      {
-        "title": "Send money in seconds",
-        "text": "Transfers to friends and family arrive instantly, with no form to fill in."
-      },
-      {
-        "title": "Freeze a card in one tap",
-        "text": "Lost a card? Freeze it from your phone and unfreeze it when it turns up."
-      },
-      {
-        "title": "Save a little every payday",
-        "text": "Set a rule that moves a small amount to savings each time your salary lands."
-      }
-    ]
-  },
-  "tagline": "Money that makes sense at a glance, with tools that help the month end well.",
-  "how": {
-    "eyebrow": "How it works",
-    "title": "Banking in three steps",
-    "steps": [
-      {
-        "title": "Open an account in minutes",
-        "text": "Verify your identity from your phone. No branch visit, no paper forms."
-      },
-      {
-        "title": "Add money and order a card",
-        "text": "Top up from another bank and get a virtual card instantly, a physical one by post."
-      },
-      {
-        "title": "Track spending as it happens",
-        "text": "Every payment appears with its category and a running view of the month."
-      }
-    ]
-  },
-  "proof": {
-    "eyebrow": "What customers say",
-    "title": "Sample notes from customers using the demo",
-    "label": "Sample testimonial",
-    "items": [
-      {
-        "quote": "For the first time I know where the month went before the month ends.",
-        "name": "Dana Ibrahim",
-        "role": "Teacher in Cairo"
-      },
-      {
-        "quote": "Freezing my card from the tram took ten seconds. The card turned up in my coat.",
-        "name": "Karim Hassan",
-        "role": "Designer in Alexandria"
-      },
-      {
-        "quote": "The payday rule saved more in three months than I managed in a year.",
-        "name": "Lina Farouk",
-        "role": "Nurse in Giza"
-      }
-    ]
-  },
-  "pricing": {
-    "eyebrow": "Pricing",
-    "title": "Simple plans, no hidden fees",
-    "note": "Demo pricing — prices shown are for demonstration only. Everyday banking starts free.",
-    "popular": "Most popular",
-    "plans": [
-      {
-        "name": "Everyday",
-        "price": "$0",
-        "period": "per month",
-        "cta": "Open your account",
-        "popular": false,
-        "features": [
-          "Free account and virtual card",
-          "Instant transfers",
-          "Spending insights",
-          "Freeze and unfreeze"
-        ]
-      },
-      {
-        "name": "Plus",
-        "price": "$9",
-        "period": "per month",
-        "cta": "Open your account",
-        "popular": true,
-        "features": [
-          "Everything in Everyday",
-          "Physical metal card",
-          "Higher transfer limits",
-          "Savings rules"
-        ]
-      },
-      {
-        "name": "Joint",
-        "price": "$14",
-        "period": "per month",
-        "cta": "Open your account",
-        "popular": false,
-        "features": [
-          "Everything in Plus",
-          "Shared account for two",
-          "Shared savings goals",
-          "Priority support"
-        ]
-      }
-    ]
-  },
-  "faq": {
-    "eyebrow": "FAQ",
-    "title": "Questions, answered",
-    "items": [
-      {
-        "q": "Is my money protected?",
-        "a": "Deposits are held with a licensed partner bank and protected under the local deposit scheme. Ask support for the current limits."
-      },
-      {
-        "q": "How fast are transfers?",
-        "a": "Transfers between Lumen accounts are instant. Transfers to other banks usually arrive within a few hours."
-      },
-      {
-        "q": "Is there a monthly fee?",
-        "a": "The Everyday plan has no monthly fee. Plus and Joint have a monthly fee shown on the pricing page."
-      },
-      {
-        "q": "Can I use the card abroad?",
-        "a": "Yes. Cards work worldwide, and the app shows the exchange rate before you pay."
-      },
-      {
-        "q": "How do savings rules work?",
-        "a": "Pick a rule, such as a fixed amount on payday or rounding up purchases, and Lumen moves the money for you."
-      },
-      {
-        "q": "What if I lose my card?",
-        "a": "Freeze it in the app in one tap, order a replacement, and keep paying with the virtual card."
-      },
-      {
-        "q": "Can I open a joint account?",
-        "a": "Yes, with the Joint plan. Both holders verify identity in the app."
-      },
-      {
-        "q": "Can I close my account anytime?",
-        "a": "Yes. Move your money out and close the account from settings. No exit fee."
-      }
-    ]
-  },
-  "final": {
-    "title": "Open an account that explains itself",
-    "text": "Create your Lumen account in minutes and see your first insights today."
-  },
-  "demo": {
-    "title": "Banking demo",
-    "subtitle": "Check a balance, review spending and send money. All figures are sample data.",
-    "sampleLabel": "Sample data",
-    "monthLabel": "Month",
-    "balanceLabel": "Current balance",
-    "accountLabel": "Main account ··4821",
-    "showLabel": "Show balance",
-    "hideLabel": "Hide balance",
-    "spendingLabel": "Spending this month",
-    "transferLabel": "Send money",
-    "recipientLabel": "Recipient",
-    "recipientPlaceholder": "Name or email",
-    "amountLabel": "Amount",
-    "amountPlaceholder": "0.00",
-    "sendLabel": "Send money",
-    "sentLabel": "Transfer sent. It will appear in your transactions.",
-    "errorRecipient": "Enter a recipient name or email.",
-    "errorAmount": "Enter an amount above zero.",
-    "errorFunds": "That amount is more than your balance.",
-    "transactionsLabel": "Transactions",
-    "filterLabel": "Filter transactions",
-    "today": "Today",
-    "currency": "$",
-    "filters": {
-      "all": "All",
-      "in": "Money in",
-      "out": "Money out"
-    },
-    "months": [
-      {
-        "label": "September",
-        "balance": 2841.37,
-        "spending": [
-          {
-            "label": "Groceries",
-            "amount": 412
-          },
-          {
-            "label": "Eating out",
-            "amount": 238
-          },
-          {
-            "label": "Transport",
-            "amount": 147
-          },
-          {
-            "label": "Shopping",
-            "amount": 326
-          },
-          {
-            "label": "Bills",
-            "amount": 518
-          }
-        ],
-        "transactions": [
-          {
-            "label": "Salary from Northgate Legal",
-            "amount": 3200.0,
-            "kind": "in",
-            "date": "1 Sep 2026"
-          },
-          {
-            "label": "Corner Market",
-            "amount": 86.4,
-            "kind": "out",
-            "date": "28 Sep 2026"
-          },
-          {
-            "label": "Metro card top up",
-            "amount": 32.0,
-            "kind": "out",
-            "date": "26 Sep 2026"
-          },
-          {
-            "label": "Cafe Luna",
-            "amount": 18.5,
-            "kind": "out",
-            "date": "24 Sep 2026"
-          }
-        ]
-      },
-      {
-        "label": "October",
-        "balance": 3127.58,
-        "spending": [
-          {
-            "label": "Groceries",
-            "amount": 389
-          },
-          {
-            "label": "Eating out",
-            "amount": 264
-          },
-          {
-            "label": "Transport",
-            "amount": 161
-          },
-          {
-            "label": "Shopping",
-            "amount": 294
-          },
-          {
-            "label": "Bills",
-            "amount": 502
-          }
-        ],
-        "transactions": [
-          {
-            "label": "Salary from Northgate Legal",
-            "amount": 3200.0,
-            "kind": "in",
-            "date": "1 Oct 2026"
-          },
-          {
-            "label": "Corner Market",
-            "amount": 74.2,
-            "kind": "out",
-            "date": "27 Oct 2026"
-          },
-          {
-            "label": "Bookstore",
-            "amount": 41.9,
-            "kind": "out",
-            "date": "22 Oct 2026"
-          },
-          {
-            "label": "Ride to airport",
-            "amount": 23.75,
-            "kind": "out",
-            "date": "19 Oct 2026"
-          }
-        ]
-      },
-      {
-        "label": "November",
-        "balance": 2984.12,
-        "spending": [
-          {
-            "label": "Groceries",
-            "amount": 431
-          },
-          {
-            "label": "Eating out",
-            "amount": 197
-          },
-          {
-            "label": "Transport",
-            "amount": 138
-          },
-          {
-            "label": "Shopping",
-            "amount": 358
-          },
-          {
-            "label": "Bills",
-            "amount": 526
-          }
-        ],
-        "transactions": [
-          {
-            "label": "Salary from Northgate Legal",
-            "amount": 3200.0,
-            "kind": "in",
-            "date": "1 Nov 2026"
-          },
-          {
-            "label": "Corner Market",
-            "amount": 92.1,
-            "kind": "out",
-            "date": "9 Nov 2026"
-          },
-          {
-            "label": "Pharmacy",
-            "amount": 27.4,
-            "kind": "out",
-            "date": "7 Nov 2026"
-          },
-          {
-            "label": "Cinema tickets",
-            "amount": 31.0,
-            "kind": "out",
-            "date": "5 Nov 2026"
-          }
-        ]
-      }
-    ]
+    "backTop": "Back to top",
+    "demo": "Sample"
   }
 }

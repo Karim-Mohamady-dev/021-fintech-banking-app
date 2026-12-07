@@ -1,550 +1,744 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { List, X, Globe, Check, CheckCircle, ArrowRight, ArrowUp, CaretDown, ChartPieSlice, Lightning, CreditCard, PiggyBank, UserPlus, ChartLine } from '@phosphor-icons/react'
-import { I18nProvider, useI18n } from './i18n.tsx'
-import type { Dict } from './i18n.tsx'
-import Demo from './Demo.tsx'
+import type { FormEvent, ReactNode } from 'react'
+import { en, ar } from './i18n'
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowsClockwise,
+  Check,
+  CheckCircle,
+  CreditCard,
+  Globe,
+  List,
+  ChartPieSlice,
+  X,
+} from '@phosphor-icons/react'
 
-const BENEFIT_ICONS = [ChartPieSlice, Lightning, CreditCard, PiggyBank]
-const STEP_ICONS = [UserPlus, CreditCard, ChartLine]
+type Dict = typeof en
+type Lang = 'en' | 'ar'
+type Legal = 'privacy' | 'terms' | 'cookies' | null
+
+const SLUG = '021-fintech-banking-app'
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const obs = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisible(true)
-          obs.disconnect()
-        }
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            el.classList.add('is-visible')
+            io.disconnect()
+          }
+        })
       },
-      { threshold: 0.15 },
+      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
     )
-    obs.observe(el)
-    return () => obs.disconnect()
+    io.observe(el)
+    return () => io.disconnect()
   }, [])
   return (
-    <div ref={ref} className={`reveal ${visible ? 'visible' : ''} ${className}`}>
+    <div ref={ref} className={`reveal min-w-0 ${className}`}>
       {children}
     </div>
   )
 }
 
-function TaglineReveal({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisible(true)
-          obs.disconnect()
-        }
-      },
-      { threshold: 0.3 },
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  const words = text.split(' ')
+function Logo({ tone = 'ink' }: { tone?: 'ink' | 'light' }) {
   return (
-    <p ref={ref} className="heading-2 mx-auto max-w-3xl text-center" aria-label={text}>
-      {words.map((w, i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className={`tagline-word ${visible ? 'on' : ''}`}
-          style={{ transitionDelay: `${Math.min(i * 70, 1200)}ms` }}
-        >
-          {w}{' '}
-        </span>
-      ))}
-    </p>
-  )
-}
-
-function LangSwitcher() {
-  const { lang, setLang, t } = useI18n()
-  return (
-    <div className="flex items-center gap-2 rounded-full border border-line bg-surface p-1" role="group" aria-label={t.nav.language}>
-      <Globe size={16} aria-hidden="true" />
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}
-        className={`button-sm rounded-full px-3 py-1 transition-colors duration-300 ${lang === 'en' ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
-      >
-        EN
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang('ar')}
-        aria-pressed={lang === 'ar'}
-        className={`button-sm rounded-full px-3 py-1 transition-colors duration-300 ${lang === 'ar' ? 'bg-accent text-accent-ink' : 'text-muted hover:text-ink'}`}
-      >
-        عربي
-      </button>
-    </div>
-  )
-}
-
-function Nav() {
-  const { t } = useI18n()
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('top')
-  const links = [
-    { id: 'features', label: t.nav.features },
-    { id: 'how', label: t.nav.how },
-    { id: 'pricing', label: t.nav.pricing },
-    { id: 'faq', label: t.nav.faq },
-  ]
-  return (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
-        {t.nav.skip}
-      </a>
-      <header className="fixed inset-x-4 top-4 z-50 sm:inset-x-8">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-line bg-surface/90 px-4 py-2 shadow-lg backdrop-blur-md" aria-label="Main">
-          <a href="#top" className="title-1 flex items-center gap-2 font-semibold" onClick={() => setActive('top')}>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-ink caption-3" aria-hidden="true">
-              {t.brand.initial}
-            </span>
-            {t.brand.name}
-          </a>
-          <ul className="hidden items-center gap-8 md:flex">
-            {links.map((l) => (
-              <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
-                  aria-current={active === l.id ? 'page' : undefined}
-                  onClick={() => setActive(l.id)}
-                  className={`title-3 transition-colors duration-300 hover:text-accent ${active === l.id ? 'text-accent' : 'text-muted'}`}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden items-center gap-4 md:flex">
-            <LangSwitcher />
-            <a href="#signup" className="button-sm rounded-lg bg-accent px-3 py-2 text-accent-ink transition-opacity duration-300 hover:opacity-90">
-              {t.nav.cta}
-            </a>
-          </div>
-          <button
-            type="button"
-            className="rounded-lg p-2 text-ink md:hidden"
-            aria-expanded={open}
-            aria-label={open ? t.nav.close : t.nav.menu}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={24} aria-hidden="true" /> : <List size={24} aria-hidden="true" />}
-          </button>
-        </nav>
-      </header>
-      {open && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-bg/95 pt-24 backdrop-blur-xl md:hidden" role="dialog" aria-modal="true" aria-label={t.nav.menu}>
-          <ul className="flex flex-col gap-2 px-8">
-            {links.map((l, i) => (
-              <li
-                key={l.id}
-                className="reveal visible"
-                style={{ transitionDelay: `${Math.min(i * 60, 400)}ms` }}
-              >
-                <a
-                  href={`#${l.id}`}
-                  className="heading-5 block rounded-xl px-4 py-4 hover:bg-surface"
-                  onClick={() => setOpen(false)}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-col gap-4 px-8">
-            <LangSwitcher />
-            <a
-              href="#signup"
-              className="button-md rounded-xl bg-accent px-3 py-2 text-center text-accent-ink"
-              onClick={() => setOpen(false)}
-            >
-              {t.nav.cta}
-            </a>
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
-function SignupForm({ t }: { t: Dict }) {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
-  const [done, setDone] = useState(false)
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const next: { name?: string; email?: string } = {}
-    if (!name.trim()) next.name = t.form.errorRequired
-    if (!email.trim()) next.email = t.form.errorRequired
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = t.form.errorEmail
-    setErrors(next)
-    if (Object.keys(next).length === 0) {
-      try {
-        localStorage.setItem('signup', JSON.stringify({ name: name.trim(), email: email.trim(), at: new Date().toISOString() }))
-      } catch {
-        /* storage unavailable */
-      }
-      setDone(true)
-    }
-  }
-  if (done) {
-    return (
-      <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-8" role="status">
-        <CheckCircle size={32} className="shrink-0 text-accent" aria-hidden="true" />
-        <div>
-          <p className="title-1 font-semibold">{t.form.successTitle}</p>
-          <p className="body-3 text-muted">{t.form.success}</p>
-        </div>
-      </div>
-    )
-  }
-  return (
-    <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-surface p-8">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="signup-name" className="body-4 mb-2 block">{t.form.name}</label>
-          <input
-            id="signup-name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t.form.namePlaceholder}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'name-error' : undefined}
-            className="w-full rounded-lg border border-line bg-bg px-4 py-2 body-3 placeholder:text-muted"
-          />
-          {errors.name && <p id="name-error" className="caption-1 mt-2 text-red-500">{errors.name}</p>}
-        </div>
-        <div>
-          <label htmlFor="signup-email" className="body-4 mb-2 block">{t.form.email}</label>
-          <input
-            id="signup-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={t.form.emailPlaceholder}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'email-error' : undefined}
-            className="w-full rounded-lg border border-line bg-bg px-4 py-2 body-3 placeholder:text-muted"
-          />
-          {errors.email && <p id="email-error" className="caption-1 mt-2 text-red-500">{errors.email}</p>}
-        </div>
-      </div>
-      <button type="submit" className="button-md mt-8 w-full rounded-lg bg-accent px-3 py-2 text-accent-ink transition-opacity duration-300 hover:opacity-90 sm:w-auto">
-        {t.form.submit}
-      </button>
-      <p className="caption-2 mt-4 text-muted">{t.form.privacy}</p>
-    </form>
-  )
-}
-
-function Faq({ t }: { t: Dict }) {
-  const [open, setOpen] = useState<number | null>(0)
-  return (
-    <div className="mx-auto max-w-3xl">
-      {t.faq.items.map((item, i) => (
-        <div key={i} className="mb-4 overflow-hidden rounded-2xl border border-line bg-surface">
-          <button
-            type="button"
-            className="flex w-full items-center justify-between gap-4 px-8 py-4 text-start"
-            aria-expanded={open === i}
-            onClick={() => setOpen(open === i ? null : i)}
-          >
-            <span className="title-2">{item.q}</span>
-            <CaretDown size={20} aria-hidden="true" className={`shrink-0 transition-transform duration-500 ${open === i ? 'rotate-180' : ''}`} />
-          </button>
-          {open === i && <p className="body-3 px-8 pb-8 text-muted">{item.a}</p>}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function LegalModal({ kind, onClose, t }: { kind: 'privacy' | 'terms' | null; onClose: () => void; t: Dict }) {
-  if (!kind) return null
-  return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label={kind === 'privacy' ? t.footer.privacy : t.footer.terms}>
-      <div className="w-full max-w-xl rounded-2xl border border-line bg-surface p-8">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="heading-5">{kind === 'privacy' ? t.footer.privacy : t.footer.terms}</h2>
-          <button type="button" onClick={onClose} aria-label={t.nav.close} className="rounded-lg p-2 hover:bg-surface2">
-            <X size={20} aria-hidden="true" />
-          </button>
-        </div>
-        <p className="body-3 text-muted">{kind === 'privacy' ? t.footer.privacyText : t.footer.termsText}</p>
-        <button type="button" onClick={onClose} className="button-sm mt-8 rounded-lg bg-accent px-3 py-2 text-accent-ink">
-          {t.misc.close}
-        </button>
-      </div>
-    </div>
-  )
-}
-
-function CookieBanner({ t }: { t: Dict }) {
-  const [show, setShow] = useState(false)
-  useEffect(() => {
-    try {
-      if (!localStorage.getItem('cookie-consent')) setShow(true)
-    } catch {
-      setShow(true)
-    }
-  }, [])
-  if (!show) return null
-  const choose = (v: string) => {
-    try {
-      localStorage.setItem('cookie-consent', v)
-    } catch {
-      /* storage unavailable */
-    }
-    setShow(false)
-  }
-  return (
-    <div className="fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-line bg-surface p-8 shadow-xl sm:flex-row sm:items-center sm:justify-between" role="region" aria-label={t.cookie.label}>
-      <p className="body-3 text-muted">{t.cookie.text}</p>
-      <div className="flex shrink-0 gap-4">
-        <button type="button" onClick={() => choose('declined')} className="button-sm rounded-lg border border-line px-3 py-2">
-          {t.cookie.decline}
-        </button>
-        <button type="button" onClick={() => choose('accepted')} className="button-sm rounded-lg bg-accent px-3 py-2 text-accent-ink">
-          {t.cookie.accept}
-        </button>
-      </div>
-    </div>
-  )
-}
-
-function Shell() {
-  const { t } = useI18n()
-  const [legal, setLegal] = useState<'privacy' | 'terms' | null>(null)
-  return (
-    <div id="top" className="min-h-screen bg-bg text-ink">
-      <Nav />
-      <main id="main">
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-32 sm:px-8 sm:pt-40">
-  <Reveal>
-    <div className="mx-auto max-w-[680px] text-center">
-      <p className="caption-3 inline-flex rounded-full border border-line bg-surface px-4 py-2 text-muted">{t.hero.badge}</p>
-      <h1 className="heading-1 hero-grad mt-8">{t.hero.title}</h1>
-      <p className="body-3 mx-auto mt-8 max-w-[680px] text-muted">{t.hero.subtitle}</p>
-      <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <a href="#signup" className="button-md inline-flex items-center gap-2 rounded-lg bg-accent px-3 py-2 text-accent-ink transition-opacity duration-300 hover:opacity-90">
-          {t.hero.cta}
-          <ArrowRight size={18} aria-hidden="true" />
-        </a>
-        <a href="#demo" className="button-md rounded-lg border border-line px-3 py-2 transition-colors duration-300 hover:bg-surface">
-          {t.hero.secondary}
-        </a>
-      </div>
-      <p className="caption-2 mt-8 text-muted">{t.hero.proof}</p>
-    </div>
-  </Reveal>
-  <Reveal className="mt-16">
-    <div id="demo" className="scroll-mt-32">
-      <Demo d={t.demo} />
-    </div>
-  </Reveal>
-</section>
-        <section aria-label={t.logos.label} className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-center text-muted">{t.logos.label}</p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              {t.logos.items.map((name) => (
-                <span key={name} className="title-2 rounded-full border border-line bg-surface px-4 py-2 text-muted">{name}</span>
-              ))}
-            </div>
-            <p className="caption-4 mt-4 text-center text-muted">{t.logos.note}</p>
-          </Reveal>
-        </section>
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-accent">{t.problem.eyebrow}</p>
-            <h2 className="heading-3 mt-4 max-w-3xl">{t.problem.title}</h2>
-            <p className="body-3 mt-4 max-w-3xl text-muted">{t.problem.text}</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-              {t.problem.points.map((point) => (
-                <li key={point} className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-8">
-                  <CheckCircle size={24} className="shrink-0 text-accent" aria-hidden="true" />
-                  <span className="body-2">{point}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-accent">{t.benefits.eyebrow}</p>
-            <h2 className="heading-3 mt-4 max-w-3xl">{t.benefits.title}</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {t.benefits.items.map((b, i) => {
-                const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length]
-                return (
-                  <article key={b.title} className="rounded-2xl border border-line bg-surface p-8 transition-transform duration-500 hover:-translate-y-1">
-                    <span className="mb-4 inline-flex rounded-xl bg-accent-soft p-4 text-accent" aria-hidden="true">
-                      <Icon size={28} />
-                    </span>
-                    <h3 className="heading-6">{b.title}</h3>
-                    <p className="body-3 mt-2 text-muted">{b.text}</p>
-                  </article>
-                )
-              })}
-            </div>
-          </Reveal>
-        </section>
-        <section aria-label={t.misc.taglineLabel} className="mx-auto max-w-6xl px-4 py-24 sm:px-8">
-          <TaglineReveal text={t.tagline} />
-        </section>
-        <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-accent">{t.how.eyebrow}</p>
-            <h2 className="heading-3 mt-4 max-w-3xl">{t.how.title}</h2>
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {t.how.steps.map((s, i) => {
-                const Icon = STEP_ICONS[i % STEP_ICONS.length]
-                return (
-                  <li key={s.title} className="rounded-2xl border border-line bg-surface p-8">
-                    <span className="caption-3 mb-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-ink" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span className="mb-4 ms-4 inline-flex rounded-xl bg-accent-soft p-4 text-accent align-middle" aria-hidden="true">
-                      <Icon size={24} />
-                    </span>
-                    <h3 className="heading-6">{s.title}</h3>
-                    <p className="body-3 mt-2 text-muted">{s.text}</p>
-                  </li>
-                )
-              })}
-            </ol>
-          </Reveal>
-        </section>
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-accent">{t.proof.eyebrow}</p>
-            <h2 className="heading-3 mt-4 max-w-3xl">{t.proof.title}</h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {t.proof.items.map((p) => (
-                <figure key={p.name} className="flex flex-col rounded-2xl border border-line bg-surface p-8">
-                  <span className="caption-3 mb-4 inline-flex w-fit rounded-full bg-accent-soft px-4 py-2 text-accent">{t.proof.label}</span>
-                  <blockquote className="body-3 flex-1 text-muted">&ldquo;{p.quote}&rdquo;</blockquote>
-                  <figcaption className="mt-8">
-                    <p className="body-1">{p.name}</p>
-                    <p className="caption-2 text-muted">{p.role}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-        <section id="pricing" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-accent">{t.pricing.eyebrow}</p>
-            <h2 className="heading-3 mt-4 max-w-3xl">{t.pricing.title}</h2>
-            <p className="body-3 mt-4 max-w-3xl text-muted">{t.pricing.note}</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {t.pricing.plans.map((plan) => (
-                <article key={plan.name} className={`flex flex-col rounded-2xl border bg-surface p-8 ${plan.popular ? 'border-accent' : 'border-line'}`}>
-                  {plan.popular && <span className="caption-3 mb-4 inline-flex w-fit rounded-full bg-accent px-4 py-2 text-accent-ink">{t.pricing.popular}</span>}
-                  <h3 className="heading-5">{plan.name}</h3>
-                  <p className="mt-4">
-                    <span className="heading-3">{plan.price}</span>
-                    <span className="caption-2 ms-2 text-muted">{plan.period}</span>
-                  </p>
-                  <ul className="mt-8 flex-1 space-y-4">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-4">
-                        <Check size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
-                        <span className="body-3">{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a href="#signup" className={`button-md mt-8 rounded-lg px-3 py-2 text-center transition-opacity duration-300 hover:opacity-90 ${plan.popular ? 'bg-accent text-accent-ink' : 'border border-line'}`}>
-                    {plan.cta}
-                  </a>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-        <section id="faq" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8">
-          <Reveal>
-            <p className="caption-3 text-center text-accent">{t.faq.eyebrow}</p>
-            <h2 className="heading-3 mt-4 text-center">{t.faq.title}</h2>
-            <div className="mt-8">
-              <Faq t={t} />
-            </div>
-          </Reveal>
-        </section>
-        <section id="signup" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-8">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="heading-3">{t.final.title}</h2>
-              <p className="body-3 mt-4 text-muted">{t.final.text}</p>
-            </div>
-            <div className="mx-auto mt-8 max-w-3xl">
-              <SignupForm t={t} />
-            </div>
-          </Reveal>
-        </section>
-      </main>
-      <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 sm:px-8 md:flex-row md:items-start md:justify-between">
-          <div>
-            <p className="title-1 flex items-center gap-2 font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-ink caption-3" aria-hidden="true">
-                {t.brand.initial}
-              </span>
-              {t.brand.name}
-            </p>
-            <p className="body-3 mt-4 max-w-xs text-muted">{t.footer.tagline}</p>
-          </div>
-          <nav aria-label="Footer">
-            <ul className="space-y-4">
-              <li>
-                <button type="button" onClick={() => setLegal('privacy')} className="body-3 text-muted transition-colors duration-300 hover:text-ink">
-                  {t.footer.privacy}
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => setLegal('terms')} className="body-3 text-muted transition-colors duration-300 hover:text-ink">
-                  {t.footer.terms}
-                </button>
-              </li>
-              <li>
-                <a href="#top" className="body-3 inline-flex items-center gap-2 text-muted transition-colors duration-300 hover:text-ink">
-                  {t.misc.backToTop}
-                  <ArrowUp size={16} aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <p className="caption-4 border-t border-line py-4 text-center text-muted">{t.footer.rights}</p>
-      </footer>
-      <LegalModal kind={legal} onClose={() => setLegal(null)} t={t} />
-      <CookieBanner t={t} />
-    </div>
+    <span className="flex items-baseline gap-2">
+      <span className={`font-display text-[21px] font-semibold tracking-[-0.02em] ${tone === 'light' ? 'text-ivory' : 'text-oxblood'}`}>
+        Lumen
+      </span>
+      <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] rtl:tracking-normal ${tone === 'light' ? 'text-ivory/50' : 'text-mute'}`}>
+        Bank
+      </span>
+    </span>
   )
 }
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      return (localStorage.getItem(`lang-${SLUG}`) as Lang) || 'en'
+    } catch {
+      return 'en'
+    }
+  })
+  const t: Dict = (lang === 'ar' ? ar : en) as unknown as Dict
+  const rtl = lang === 'ar'
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [yearly, setYearly] = useState(false)
+  const [faqOpen, setFaqOpen] = useState<number | null>(0)
+  const [legal, setLegal] = useState<Legal>(null)
+  const [cookie, setCookie] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(`cookie-${SLUG}`)
+    } catch {
+      return null
+    }
+  })
+
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
+  const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr'
+    document.title = t.meta.title
+    try {
+      localStorage.setItem(`lang-${SLUG}`, lang)
+    } catch {
+      /* storage unavailable */
+    }
+  }, [lang, rtl, t.meta.title])
+
+  const navLinks = [
+    { href: '#features', label: t.nav.features },
+    { href: '#how', label: t.nav.how },
+    { href: '#cards', label: t.nav.cards },
+    { href: '#pricing', label: t.nav.pricing },
+    { href: '#faq', label: t.nav.faq },
+  ]
+
+  const categories = t.account.categories as unknown as { name: string; amount: string; pct: number }[]
+  const transactions = t.account.transactions as unknown as { name: string; meta: string; amount: string }[]
+  const stats = t.stats.items as unknown as { value: string; label: string }[]
+  const features = t.features.items as unknown as { title: string; text: string }[]
+  const howItems = t.how.items as unknown as { title: string; text: string }[]
+  const cards = t.cards.items as unknown as { title: string; text: string; tag: string }[]
+  const tiers = t.pricing.tiers as unknown as {
+    name: string
+    desc: string
+    priceM: string
+    priceY: string
+    period: string
+    features: string[]
+    cta: string
+  }[]
+  const faqs = t.faq.items as unknown as { q: string; a: string }[]
+  const featureIcons = [ChartPieSlice, ArrowsClockwise, CreditCard]
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    const next: { name?: string; email?: string } = {}
+    if (!name.trim()) next.name = t.form.errorName
+    if (!EMAIL_RE.test(email.trim())) next.email = t.form.errorEmail
+    setErrors(next)
+    if (Object.keys(next).length === 0) setSubmitted(true)
+  }
+
+  const setCookieChoice = (v: string) => {
+    try {
+      localStorage.setItem(`cookie-${SLUG}`, v)
+    } catch {
+      /* storage unavailable */
+    }
+    setCookie(v)
+  }
+
   return (
-    <I18nProvider>
-      <Shell />
-    </I18nProvider>
+    <div className="min-h-screen overflow-x-clip bg-ivory text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-oxblood focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
+      >
+        {t.nav.skip}
+      </a>
+
+      {/* ---------- Header ---------- */}
+      <header className="sticky top-0 z-40 border-b border-line bg-ivory/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-6 px-5">
+          <a href="#top" aria-label="Lumen Bank">
+            <Logo />
+          </a>
+          <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="text-[12.5px] font-medium text-mute transition-colors hover:text-oxblood">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+              aria-label={t.nav.language}
+              className="flex items-center gap-1.5 border-b border-line pb-0.5 text-[11.5px] font-medium text-mute transition-colors hover:border-oxblood hover:text-oxblood"
+            >
+              <Globe size={12} aria-hidden="true" />
+              {lang === 'en' ? 'العربية' : 'English'}
+            </button>
+            <span className="hidden sm:block">
+              <a href="#apply" className="btn btn-wine !px-4 !py-2 text-[12.5px]">
+                {t.nav.cta}
+              </a>
+            </span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? t.nav.close : t.nav.menu}
+              className="grid h-8 w-8 place-items-center border border-line text-ink md:hidden"
+            >
+              {menuOpen ? <X size={15} aria-hidden="true" /> : <List size={15} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <nav aria-label="Mobile" className="border-t border-line px-5 py-3 md:hidden">
+            <div className="flex flex-col">
+              {navLinks.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-line py-3 text-[14px] text-mute"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a href="#apply" onClick={() => setMenuOpen(false)} className="btn btn-wine mt-3">
+                {t.nav.cta}
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <main id="main">
+        {/* ---------- Hero ---------- */}
+        <section id="top" className="px-5 pt-14 pb-10 sm:pt-20">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal className="mx-auto max-w-[46rem] text-center">
+              <p className="label">{t.hero.eyebrow}</p>
+              <h1 className="display mt-4 text-oxblood">{t.hero.title}</h1>
+              <p className="lead mx-auto mt-5 max-w-[52ch]">{t.hero.subtitle}</p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a href="#apply" className="btn btn-wine">
+                  {t.hero.cta}
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                </a>
+                <a href="#features" className="btn btn-outline">
+                  {t.hero.secondary}
+                </a>
+              </div>
+              <p className="mt-5 text-[11.5px] leading-relaxed text-mute">{t.hero.proof}</p>
+            </Reveal>
+
+            {/* passbook */}
+            <Reveal className="mt-12">
+              <div className="passbook mx-auto max-w-[980px] overflow-hidden shadow-[0_30px_60px_-50px_rgba(77,21,38,0.55)]">
+                <div className="grid md:grid-cols-[1.05fr_0.95fr]">
+                  <div className="border-b border-line p-6 md:border-b-0 md:border-e">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">
+                          {t.account.balanceLabel}
+                        </p>
+                        <p className="mt-2 flex items-baseline gap-2">
+                          <span className="font-display text-[2.6rem] font-semibold leading-none tracking-[-0.02em]">
+                            {t.account.balance}
+                          </span>
+                          <span className="text-[12px] font-medium text-mute">{t.account.currency}</span>
+                        </p>
+                        <p className="mt-1.5 text-[11.5px] font-medium text-[#2f6b45]">{t.account.change}</p>
+                      </div>
+                      <div className="text-end">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">
+                          {t.account.label}
+                        </p>
+                        <p className="mt-1 text-[11.5px] text-mute">{t.account.holder}</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 border-t border-line pt-4">
+                      <div className="flex items-baseline justify-between">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">
+                          {t.account.spendLabel}
+                        </p>
+                        <p className="font-display text-[15px] font-semibold">
+                          {t.account.spend} <span className="text-[10.5px] font-normal text-mute">{t.account.currency}</span>
+                        </p>
+                      </div>
+                      <ul className="mt-3 space-y-2.5">
+                        {categories.map((c) => (
+                          <li key={c.name}>
+                            <div className="flex items-baseline justify-between text-[11.5px]">
+                              <span className="font-medium">{c.name}</span>
+                              <span className="text-mute">{c.amount}</span>
+                            </div>
+                            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-ivory2">
+                              <div
+                                className={`h-full rounded-full ${c.pct > 90 ? 'bg-oxblood' : 'bg-gold'}`}
+                                style={{ width: `${c.pct}%` }}
+                              />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">
+                      {t.account.txLabel}
+                    </p>
+                    <ul className="mt-3">
+                      {transactions.map((tx) => (
+                        <li key={tx.name} className="tx-row flex items-center justify-between gap-3 py-3 first:border-t-0 first:pt-0">
+                          <div className="min-w-0">
+                            <p className="truncate text-[12.5px] font-medium">{tx.name}</p>
+                            <p className="truncate text-[10.5px] text-mute">{tx.meta}</p>
+                          </div>
+                          <span
+                            className={`shrink-0 text-[12.5px] font-semibold tabular-nums ${
+                              tx.amount.startsWith('+') ? 'text-[#2f6b45]' : 'text-ink'
+                            }`}
+                          >
+                            {tx.amount}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 rounded-md bg-ivory2 p-3">
+                      <p className="text-[11px] leading-relaxed text-mute">{t.account.caption}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- Stats ---------- */}
+        <section className="border-y border-line bg-ivory2/50 px-5 py-7">
+          <div className="mx-auto max-w-[1160px]">
+            <p className="label">{t.stats.label}</p>
+            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.02em]">{s.value}</dt>
+                  <dd className="mt-1 text-[11.5px] leading-snug text-mute">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ---------- Features ---------- */}
+        <section id="features" className="scroll-mt-20 px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal className="max-w-[52ch]">
+              <p className="label">{t.features.eyebrow}</p>
+              <h2 className="h-section mt-3">{t.features.title}</h2>
+              <p className="lead mt-3">{t.features.subtitle}</p>
+            </Reveal>
+            <div className="mt-9 grid gap-x-10 gap-y-8 border-t border-line pt-8 md:grid-cols-3">
+              {features.map((f, i) => {
+                const Icon = featureIcons[i % featureIcons.length]
+                return (
+                  <Reveal key={f.title}>
+                    <article>
+                      <div className="flex items-center gap-2.5">
+                        <Icon size={17} className="text-oxblood" aria-hidden="true" />
+                        <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold rtl:tracking-normal">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <h3 className="h-card mt-3">{f.title}</h3>
+                      <p className="body-text mt-2">{f.text}</p>
+                    </article>
+                  </Reveal>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- How ---------- */}
+        <section id="how" className="scroll-mt-20 border-y border-line bg-white px-5 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-[1160px] gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+            <Reveal>
+              <div className="overflow-hidden rounded-md">
+                <img src="/photos/how.jpg" alt={t.how.photoAlt} className="h-[320px] w-full object-cover" loading="lazy" />
+              </div>
+            </Reveal>
+            <Reveal>
+              <p className="label">{t.how.eyebrow}</p>
+              <h2 className="h-section mt-3">{t.how.title}</h2>
+              <p className="lead mt-3">{t.how.subtitle}</p>
+              <ol className="mt-6">
+                {howItems.map((s, i) => (
+                  <li key={s.title} className="flex gap-4 border-t border-line py-4 last:border-b">
+                    <span className="font-display text-[15px] font-semibold text-gold">{i + 1}</span>
+                    <div>
+                      <h3 className="h-card">{s.title}</h3>
+                      <p className="body-text mt-1">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- Cards ---------- */}
+        <section id="cards" className="scroll-mt-20 px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal className="max-w-[50ch]">
+              <p className="label">{t.cards.eyebrow}</p>
+              <h2 className="h-section mt-3">{t.cards.title}</h2>
+              <p className="lead mt-3">{t.cards.subtitle}</p>
+            </Reveal>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {cards.map((c, i) => (
+                <Reveal key={c.title}>
+                  <article
+                    className={`relative overflow-hidden rounded-lg p-6 ${
+                      i === 0 ? 'bg-oxblood text-ivory' : 'border border-line bg-white text-ink'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className={`font-display text-[19px] font-semibold ${i === 0 ? 'text-ivory' : 'text-ink'}`}>{c.title}</h3>
+                        <p className={`mt-2 max-w-[38ch] text-[12.8px] leading-relaxed ${i === 0 ? 'text-ivory/70' : 'text-mute'}`}>
+                          {c.text}
+                        </p>
+                      </div>
+                      <CreditCard size={22} className={i === 0 ? 'text-gold' : 'text-oxblood'} aria-hidden="true" />
+                    </div>
+                    <span
+                      className={`mt-5 inline-block border px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] rtl:tracking-normal ${
+                        i === 0 ? 'border-ivory/30 text-ivory/70' : 'border-line text-mute'
+                      }`}
+                    >
+                      {c.tag}
+                    </span>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Quote ---------- */}
+        <section className="border-y border-line bg-ivory2/50 px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal>
+              <div className="grid gap-8 lg:grid-cols-[1fr_0.3fr] lg:items-center">
+                <div>
+                  <p className="label">{t.social.eyebrow}</p>
+                  <h2 className="h-section mt-3 max-w-[20ch]">{t.social.title}</h2>
+                  <blockquote className="mt-5 max-w-[58ch] font-display text-[17px] leading-[1.6] text-ink/85">
+                    “{t.social.quote}”
+                  </blockquote>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={`/photos/${t.social.avatar}`}
+                    alt={t.social.avatarAlt}
+                    className="h-12 w-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p className="text-[12.5px] font-semibold">{t.social.name}</p>
+                    <p className="text-[11px] text-mute">{t.social.role}</p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- Pricing ---------- */}
+        <section id="pricing" className="scroll-mt-20 px-5 py-16 sm:py-20">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-[46ch]">
+                <p className="label">{t.pricing.eyebrow}</p>
+                <h2 className="h-section mt-3">{t.pricing.title}</h2>
+                <p className="lead mt-3">{t.pricing.subtitle}</p>
+              </div>
+              <div className="inline-flex items-center border border-line" role="group" aria-label="Billing">
+                <button
+                  type="button"
+                  onClick={() => setYearly(false)}
+                  aria-pressed={!yearly}
+                  className={`px-3.5 py-1.5 text-[12px] font-medium transition-colors ${!yearly ? 'bg-oxblood text-ivory' : 'text-mute'}`}
+                >
+                  {t.pricing.monthly}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setYearly(true)}
+                  aria-pressed={yearly}
+                  className={`px-3.5 py-1.5 text-[12px] font-medium transition-colors ${yearly ? 'bg-oxblood text-ivory' : 'text-mute'}`}
+                >
+                  {t.pricing.yearly} · {t.pricing.save}
+                </button>
+              </div>
+            </Reveal>
+
+            <div className="mt-9 grid gap-4 md:grid-cols-3">
+              {tiers.map((tier, i) => {
+                const featured = i === 1
+                return (
+                  <Reveal key={tier.name}>
+                    <article
+                      className={`flex h-full flex-col rounded-lg border p-6 ${
+                        featured ? 'border-oxblood bg-oxblood text-ivory' : 'border-line bg-white'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="font-display text-[18px] font-semibold">{tier.name}</h3>
+                          <p className={`mt-1 text-[12px] leading-snug ${featured ? 'text-ivory/65' : 'text-mute'}`}>{tier.desc}</p>
+                        </div>
+                        {featured && (
+                          <span className="shrink-0 border border-ivory/30 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-ivory/70 rtl:tracking-normal">
+                            {t.pricing.popular}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-5 font-display text-[1.9rem] font-semibold leading-none tracking-[-0.02em]">
+                        {yearly ? tier.priceY : tier.priceM}
+                      </p>
+                      <p className={`mt-1 text-[11px] ${featured ? 'text-ivory/60' : 'text-mute'}`}>{tier.period}</p>
+                      <ul className={`mt-5 flex-1 space-y-2 border-t pt-4 ${featured ? 'border-ivory/20' : 'border-line'}`}>
+                        {tier.features.map((f) => (
+                          <li key={f} className="flex items-start gap-2">
+                            <Check size={12} weight="bold" className={`mt-1 shrink-0 ${featured ? 'text-gold' : 'text-oxblood'}`} aria-hidden="true" />
+                            <span className={`text-[12.5px] leading-snug ${featured ? 'text-ivory/80' : 'text-mute'}`}>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <a href="#apply" className={`btn mt-6 w-full ${featured ? 'btn-gold' : 'btn-outline'}`}>
+                        {tier.cta}
+                      </a>
+                    </article>
+                  </Reveal>
+                )
+              })}
+            </div>
+            <p className="mt-4 text-[11px] text-mute">{t.pricing.note}</p>
+          </div>
+        </section>
+
+        {/* ---------- FAQ ---------- */}
+        <section id="faq" className="scroll-mt-20 border-t border-line px-5 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-[1160px] gap-10 lg:grid-cols-[0.55fr_1.45fr]">
+            <Reveal>
+              <div className="lg:sticky lg:top-24">
+                <p className="label">{t.faq.eyebrow}</p>
+                <h2 className="h-section mt-3 max-w-[14ch]">{t.faq.title}</h2>
+              </div>
+            </Reveal>
+            <Reveal>
+              <div className="border-t border-line">
+                {faqs.map((item, i) => {
+                  const open = faqOpen === i
+                  return (
+                    <div key={item.q} className="border-b border-line">
+                      <button
+                        type="button"
+                        onClick={() => setFaqOpen(open ? null : i)}
+                        aria-expanded={open}
+                        aria-controls={`faq-${i}`}
+                        className="flex w-full items-start justify-between gap-6 py-4 text-start"
+                      >
+                        <span className="font-display text-[15px] font-medium">{item.q}</span>
+                        <span aria-hidden="true" className="mt-0.5 shrink-0 text-[16px] leading-none text-gold">
+                          {open ? '−' : '+'}
+                        </span>
+                      </button>
+                      {open && (
+                        <p id={`faq-${i}`} className="body-text pb-5 pe-8">
+                          {item.a}
+                        </p>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- Final ---------- */}
+        <section id="apply" className="scroll-mt-20 px-5 pb-16">
+          <div className="mx-auto max-w-[1160px]">
+            <Reveal>
+              <div className="relative overflow-hidden rounded-lg bg-oxblood px-6 py-10 text-ivory sm:px-10 sm:py-12">
+                <img
+                  src="/photos/cta.jpg"
+                  alt={t.final.photoAlt}
+                  className="absolute inset-0 h-full w-full object-cover opacity-20"
+                  loading="lazy"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{ background: 'linear-gradient(100deg, #4d1526 12%, rgba(77,21,38,0.94) 50%, rgba(77,21,38,0.6) 100%)' }}
+                />
+                <div className="relative grid gap-8 lg:grid-cols-[1fr_0.78fr] lg:items-center">
+                  <div>
+                    <h2 className="h-section max-w-[18ch] text-ivory">{t.final.title}</h2>
+                    <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ivory/70">{t.final.text}</p>
+                    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold rtl:tracking-normal">{t.final.note}</p>
+                  </div>
+                  <div className="rounded-md bg-ivory p-5 text-ink">
+                    {submitted ? (
+                      <p role="status" className="flex items-start gap-2 text-[13.5px] font-medium">
+                        <CheckCircle size={17} weight="fill" className="mt-0.5 shrink-0 text-[#2f6b45]" aria-hidden="true" />
+                        {t.form.success}
+                      </p>
+                    ) : (
+                      <form onSubmit={submit} noValidate>
+                        <label htmlFor="f-name" className="label !text-[0.6rem]">
+                          {t.form.name}
+                        </label>
+                        <input
+                          id="f-name"
+                          value={name}
+                          onChange={(e) => {
+                            setName(e.target.value)
+                            setErrors((p) => ({ ...p, name: undefined }))
+                          }}
+                          placeholder={t.form.namePlaceholder}
+                          aria-invalid={!!errors.name}
+                          className="mt-1.5 w-full rounded border border-line bg-white px-3 py-2 text-[13.5px] outline-none focus:border-oxblood"
+                        />
+                        {errors.name && <p className="mt-1 text-[11.5px] text-[#a33a2a]">{errors.name}</p>}
+                        <label htmlFor="f-email" className="label mt-3 block !text-[0.6rem]">
+                          {t.form.email}
+                        </label>
+                        <input
+                          id="f-email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value)
+                            setErrors((p) => ({ ...p, email: undefined }))
+                          }}
+                          placeholder={t.form.emailPlaceholder}
+                          aria-invalid={!!errors.email}
+                          className="mt-1.5 w-full rounded border border-line bg-white px-3 py-2 text-[13.5px] outline-none focus:border-oxblood"
+                        />
+                        {errors.email && <p className="mt-1 text-[11.5px] text-[#a33a2a]">{errors.email}</p>}
+                        <button type="submit" className="btn btn-wine mt-4 w-full">
+                          {t.form.submit}
+                          <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                        </button>
+                        <p className="mt-2 text-[10.5px] text-mute">{t.form.privacyNote}</p>
+                      </form>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+
+      {/* ---------- Footer ---------- */}
+      <footer className="border-t border-line bg-ivory px-5 py-10">
+        <div className="mx-auto max-w-[1160px]">
+          <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
+            <div className="max-w-[30ch]">
+              <Logo />
+              <p className="body-text mt-3">{t.footer.tagline}</p>
+            </div>
+            <div className="flex gap-12">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">{t.footer.product}</p>
+                <ul className="mt-2.5 space-y-1.5">
+                  {navLinks.slice(0, 3).map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="text-[12.5px] text-mute transition-colors hover:text-oxblood">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-mute rtl:tracking-normal">{t.footer.company}</p>
+                <ul className="mt-2.5 space-y-1.5">
+                  {(['privacy', 'terms', 'cookies'] as const).map((k) => (
+                    <li key={k}>
+                      <button
+                        type="button"
+                        onClick={() => setLegal(k)}
+                        className="text-[12.5px] text-mute transition-colors hover:text-oxblood"
+                      >
+                        {t.footer[k]}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <p className="text-[11px] text-mute">{t.footer.rights}</p>
+            <a href="#top" className="flex items-center gap-1.5 text-[11.5px] text-mute transition-colors hover:text-oxblood">
+              <ArrowUp size={12} aria-hidden="true" /> {t.misc.backTop}
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ---------- Cookie ---------- */}
+      {cookie === null && (
+        <div
+          role="dialog"
+          aria-label="Cookie consent"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[520px] flex-col gap-3 rounded-md border border-line bg-white p-4 shadow-2xl sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="text-[12px] leading-relaxed text-mute">{t.cookie.text}</p>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => setCookieChoice('accepted')} className="btn btn-wine !px-3 !py-1.5 text-[12px]">
+              {t.cookie.accept}
+            </button>
+            <button type="button" onClick={() => setCookieChoice('declined')} className="btn btn-outline !px-3 !py-1.5 text-[12px]">
+              {t.cookie.decline}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ---------- Legal ---------- */}
+      {legal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={legal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-oxblood/70 p-4"
+          onClick={() => setLegal(null)}
+        >
+          <div className="w-full max-w-[460px] rounded-md border border-line bg-ivory p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="h-card">{t.footer[legal]}</h2>
+              <button type="button" onClick={() => setLegal(null)} aria-label={t.nav.close} className="text-mute hover:text-ink">
+                <X size={15} weight="bold" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="body-text mt-3">
+              {legal === 'privacy' ? t.footer.privacyText : legal === 'terms' ? t.footer.termsText : t.footer.cookiesText}
+            </p>
+            <button type="button" onClick={() => setLegal(null)} className="btn btn-outline mt-5 w-full">
+              {t.nav.close}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
